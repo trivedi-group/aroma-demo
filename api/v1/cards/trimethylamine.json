@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "id": "AROMA-000004",
   "slug": "trimethylamine",
   "card_version": 1,
@@ -65,7 +65,7 @@
         },
         "n_levels": 5,
         "n_runs": 10,
-        "definition": "LOD-LOQ v0.1",
+        "definition": "LOD-LOQ v0.2",
         "linearity": {
           "range_low": 1.0,
           "range_high": 50.0,
@@ -86,7 +86,7 @@
         },
         "n_levels": 5,
         "n_runs": 10,
-        "definition": "LOD-LOQ v0.1",
+        "definition": "LOD-LOQ v0.2",
         "linearity": {
           "range_low": 1.0,
           "range_high": 50.0,
@@ -107,7 +107,7 @@
         },
         "n_levels": 5,
         "n_runs": 10,
-        "definition": "LOD-LOQ v0.1",
+        "definition": "LOD-LOQ v0.2",
         "linearity": {
           "range_low": 1.0,
           "range_high": 50.0,
@@ -128,7 +128,7 @@
         },
         "n_levels": 5,
         "n_runs": 10,
-        "definition": "LOD-LOQ v0.1",
+        "definition": "LOD-LOQ v0.2",
         "linearity": {
           "range_low": 1.0,
           "range_high": 50.0,
@@ -137,7 +137,24 @@
         }
       }
     ],
-    "not_detected": []
+    "not_detected": [],
+    "estimates": [
+      {
+        "lab": "EES",
+        "platform": "CITOF",
+        "lod": {
+          "value": 40.0,
+          "unit": "pptv"
+        },
+        "loq": {
+          "value": 120.0,
+          "unit": "pptv"
+        },
+        "basis": "synthetic demonstration",
+        "reagent_ion": "iodide",
+        "averaging_time_s": 60.0
+      }
+    ]
   },
   "matrix_effect": {
     "status": "partial",
@@ -243,7 +260,7 @@
     "qc_flags": []
   },
   "derivation": {
-    "lod_definition": "LOD-LOQ v0.1",
+    "lod_definition": "LOD-LOQ v0.2",
     "built_from": "DEMO-SYNTHETIC-0"
   },
   "release_id": "DEMO-SYNTHETIC-0"

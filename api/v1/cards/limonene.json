@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "id": "AROMA-000022",
   "slug": "limonene",
   "card_version": 1,
@@ -106,7 +106,7 @@
         },
         "n_levels": 5,
         "n_runs": 10,
-        "definition": "LOD-LOQ v0.1",
+        "definition": "LOD-LOQ v0.2",
         "linearity": {
           "range_low": 1.0,
           "range_high": 50.0,
@@ -127,7 +127,7 @@
         },
         "n_levels": 5,
         "n_runs": 10,
-        "definition": "LOD-LOQ v0.1",
+        "definition": "LOD-LOQ v0.2",
         "linearity": {
           "range_low": 1.0,
           "range_high": 50.0,
@@ -148,7 +148,7 @@
         },
         "n_levels": 5,
         "n_runs": 10,
-        "definition": "LOD-LOQ v0.1",
+        "definition": "LOD-LOQ v0.2",
         "linearity": {
           "range_low": 1.0,
           "range_high": 50.0,
@@ -169,7 +169,7 @@
         },
         "n_levels": 5,
         "n_runs": 10,
-        "definition": "LOD-LOQ v0.1",
+        "definition": "LOD-LOQ v0.2",
         "linearity": {
           "range_low": 1.0,
           "range_high": 50.0,
@@ -284,7 +284,7 @@
     "qc_flags": []
   },
   "derivation": {
-    "lod_definition": "LOD-LOQ v0.1",
+    "lod_definition": "LOD-LOQ v0.2",
     "built_from": "DEMO-SYNTHETIC-0"
   },
   "release_id": "DEMO-SYNTHETIC-0"

@@ -222,7 +222,7 @@ var PLATFORMS = [
   ["GCMS", "UOR"]
 ];
 var MATRIX_ROWS = ["sebum", "breath", "food", "fridge_air", "outdoor_air"];
-var MAX_PLATFORM_ROWS = 8;
+var MAX_PLATFORM_ROWS = 12;
 
 function legend() {
   return '<ul class="legend" aria-label="Data types">' + TYPE_INFO.map(function (t) {
@@ -303,16 +303,34 @@ function platformLabel(platform, lab) {
   return esc(vname("platforms", platform)) + " (" + esc(vname("labs", lab)) + ")";
 }
 
+function averaging(a) {
+  if (!a) { return ""; }
+  return typeof a === "number" ? a + " s" : (a.low === a.high ? a.low + " s" : a.low + " to " + a.high + " s");
+}
+
+function channelLabel(d) {
+  var bits = [d.reagent_ion, averaging(d.averaging_time_s)].filter(Boolean);
+  return platformLabel(d.platform, d.lab) + (bits.length ? '<br><span class="muted">' + esc(bits.join(", ")) + "</span>" : "");
+}
+
+function estimateTable(list) {
+  if (!list || !list.length) { return ""; }
+  return '<table class="plat est"><thead><tr><th>Estimated, not calibrated</th><th>LOD</th><th>LOQ</th></tr></thead><tbody>' +
+    list.map(function (d) {
+      return "<tr><td>" + channelLabel(d) + "</td><td>" + qvu(d.lod) + "</td><td>" + qvu(d.loq) + "</td></tr>";
+    }).join("") + "</tbody></table>";
+}
+
 function detectBlock(card) {
   var data = card.detectability.by_platform.slice().sort(function (x, y) {
-    return (vname("platforms", x.platform) + x.lab).localeCompare(vname("platforms", y.platform) + y.lab);
+    return (vname("platforms", x.platform) + x.lab + (x.reagent_ion || "")).localeCompare(vname("platforms", y.platform) + y.lab + (y.reagent_ion || ""));
   });
   var seen = {};
   var rows = data.map(function (d) {
     seen[d.platform + "|" + d.lab] = true;
     var lin = d.linearity;
-    return "<tr><td>" + platformLabel(d.platform, d.lab) + "</td><td>" + qv(d.lod) + "</td><td>" + qv(d.loq) + "</td><td>" +
-      (lin ? esc(lin.range_low + " to " + lin.range_high) : blank("[ ]")) +
+    return "<tr><td>" + channelLabel(d) + "</td><td>" + qvu(d.lod) + "</td><td>" + qvu(d.loq) + "</td><td>" +
+      (lin ? esc(lin.range_low + " to " + lin.range_high + " " + lin.unit) : blank("[ ]")) +
       "</td><td>" + (lin && lin.r_squared !== undefined ? esc(lin.r_squared) : blank("[ ]")) + "</td></tr>";
   });
   PLATFORMS.forEach(function (p) {
@@ -327,8 +345,8 @@ function detectBlock(card) {
     rows.push('<tr><td colspan="5" class="muted">+ ' + extra + ' more in the <a href="api/v1/cards/' + esc(card.slug) + '.json">JSON record</a></td></tr>');
   }
   return '<section class="blk t-quant" id="detectability">' + head("DETECTABILITY") +
-    '<table class="plat"><thead><tr><th>Platform (lab)</th><th>LOD (ng)</th><th>LOQ (ng)</th><th>Range (ng)</th><th>R<sup>2</sup></th></tr></thead><tbody>' +
-    rows.join("") + "</tbody></table></section>";
+    '<table class="plat"><thead><tr><th>Platform (lab)</th><th>LOD</th><th>LOQ</th><th>Range</th><th>R<sup>2</sup></th></tr></thead><tbody>' +
+    rows.join("") + "</tbody></table>" + estimateTable(card.detectability.estimates) + "</section>";
 }
 
 function span(values) {
@@ -431,7 +449,7 @@ function renderAbout() {
     "<h2>The six sections</h2><ol>" +
     "<li><b>Identity</b> (blue). Name, formula, class, panel, exact mass, calculated [M+H]<sup>+</sup> m/z, InChIKey, SMILES, identification confidence and cross-links to HMDB, ChEBI, ChEMBL and the Cambridge Structural Database.</li>" +
     "<li><b>Shape (IM-MS)</b> (magenta). CCS in N<sub>2</sub> for [M+H]<sup>+</sup>, method, calibrant and laboratories.</li>" +
-    "<li><b>Detectability</b> (green, shared with matrix effect). LOD, LOQ, range and R<sup>2</sup> for each platform and laboratory, kept separate so platforms can be compared.</li>" +
+    "<li><b>Detectability</b> (green, shared with matrix effect). LOD, LOQ, range and R<sup>2</sup> for each platform, laboratory and reagent ion, kept separate so platforms can be compared. The unit is ng for offline platforms, and pptv or ppbv with the averaging time for online platforms. Estimates with no calibration are listed separately.</li>" +
     "<li><b>Matrix effect</b> (green, shared with detectability). Response in sebum, breath, food, fridge air and outdoor air relative to neat, and the LOD shift in matrix.</li>" +
     "<li><b>Perception</b> (orange). Odour description, the concentrations at which detection and quality change occur, GC-O detection neat and in matrix, intensity, descriptor, assessors and lexicon version.</li>" +
     "<li><b>Provenance and QC</b> (grey). SOP identifier and version, raw data and mzML with a DOI, and the retained blanks, QC flags and failed runs.</li></ol>" +

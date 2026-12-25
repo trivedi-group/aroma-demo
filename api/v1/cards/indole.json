@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "id": "AROMA-000001",
   "slug": "indole",
   "card_version": 1,
@@ -36,7 +36,10 @@
       }
     },
     "identification": {
-      "status": "pending"
+      "status": "complete",
+      "msi_level": 2,
+      "standard_supplier": "synthetic demonstration",
+      "standard_purity_percent": 99.0
     },
     "cross_links": {
       "pubchem_cid": "798",
@@ -98,6 +101,110 @@
     "by_platform": [
       {
         "lab": "EES",
+        "platform": "CITOF",
+        "reagent_ion": "acetone",
+        "lod": {
+          "value": 11.3,
+          "unit": "pptv"
+        },
+        "loq": {
+          "value": 34.2,
+          "unit": "pptv"
+        },
+        "n_levels": 5,
+        "n_runs": 6,
+        "definition": "LOD-LOQ v0.2",
+        "averaging_time_s": {
+          "low": 60.0,
+          "high": 60.0
+        },
+        "linearity": {
+          "range_low": 20.5,
+          "range_high": 1030.0,
+          "unit": "pptv",
+          "r_squared": 0.9991
+        }
+      },
+      {
+        "lab": "EES",
+        "platform": "CITOF",
+        "reagent_ion": "benzene",
+        "lod": {
+          "value": 24.4,
+          "unit": "pptv"
+        },
+        "loq": {
+          "value": 73.8,
+          "unit": "pptv"
+        },
+        "n_levels": 5,
+        "n_runs": 6,
+        "definition": "LOD-LOQ v0.2",
+        "averaging_time_s": {
+          "low": 60.0,
+          "high": 60.0
+        },
+        "linearity": {
+          "range_low": 20.5,
+          "range_high": 1030.0,
+          "unit": "pptv",
+          "r_squared": 0.9959
+        }
+      },
+      {
+        "lab": "EES",
+        "platform": "CITOF",
+        "reagent_ion": "bromide",
+        "lod": {
+          "value": 20.1,
+          "unit": "pptv"
+        },
+        "loq": {
+          "value": 60.9,
+          "unit": "pptv"
+        },
+        "n_levels": 5,
+        "n_runs": 6,
+        "definition": "LOD-LOQ v0.2",
+        "averaging_time_s": {
+          "low": 60.0,
+          "high": 60.0
+        },
+        "linearity": {
+          "range_low": 20.5,
+          "range_high": 1030.0,
+          "unit": "pptv",
+          "r_squared": 0.9982
+        }
+      },
+      {
+        "lab": "EES",
+        "platform": "CITOF",
+        "reagent_ion": "iodide",
+        "lod": {
+          "value": 22.3,
+          "unit": "pptv"
+        },
+        "loq": {
+          "value": 67.4,
+          "unit": "pptv"
+        },
+        "n_levels": 5,
+        "n_runs": 6,
+        "definition": "LOD-LOQ v0.2",
+        "averaging_time_s": {
+          "low": 60.0,
+          "high": 60.0
+        },
+        "linearity": {
+          "range_low": 20.5,
+          "range_high": 1030.0,
+          "unit": "pptv",
+          "r_squared": 0.9954
+        }
+      },
+      {
+        "lab": "EES",
         "platform": "GCMS",
         "lod": {
           "value": 1.8,
@@ -109,7 +216,7 @@
         },
         "n_levels": 5,
         "n_runs": 10,
-        "definition": "LOD-LOQ v0.1",
+        "definition": "LOD-LOQ v0.2",
         "linearity": {
           "range_low": 1.0,
           "range_high": 50.0,
@@ -130,7 +237,7 @@
         },
         "n_levels": 5,
         "n_runs": 10,
-        "definition": "LOD-LOQ v0.1",
+        "definition": "LOD-LOQ v0.2",
         "linearity": {
           "range_low": 1.0,
           "range_high": 50.0,
@@ -151,7 +258,7 @@
         },
         "n_levels": 5,
         "n_runs": 10,
-        "definition": "LOD-LOQ v0.1",
+        "definition": "LOD-LOQ v0.2",
         "linearity": {
           "range_low": 1.0,
           "range_high": 50.0,
@@ -263,6 +370,11 @@
         "lab": "EES"
       },
       {
+        "id": "SOP-EES-02",
+        "version": "1.0",
+        "lab": "EES"
+      },
+      {
         "id": "SOP-LU-01",
         "version": "1.0",
         "lab": "LU"
@@ -278,16 +390,16 @@
       "LU",
       "UOM"
     ],
-    "run_count": 63,
+    "run_count": 71,
     "blank_runs": 3,
     "failed_runs": 0,
     "file_counts": {
-      "raw_vendor": 63
+      "raw_vendor": 71
     },
     "qc_flags": []
   },
   "derivation": {
-    "lod_definition": "LOD-LOQ v0.1",
+    "lod_definition": "LOD-LOQ v0.2",
     "built_from": "DEMO-SYNTHETIC-0"
   },
   "release_id": "DEMO-SYNTHETIC-0"

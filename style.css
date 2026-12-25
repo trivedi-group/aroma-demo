@@ -194,6 +194,7 @@ table.plat td:not(:first-child) { white-space: nowrap; }
 table.plat th, table.plat td { padding-left: 3px; padding-right: 3px; }
 table.plat th { background: transparent; text-transform: none; letter-spacing: 0; font-size: 0.82rem; border-bottom: 1px solid #00785a; padding: 4px 6px; }
 table.plat td { border-bottom: 0; padding: 4px 6px; }
+table.plat.est { margin-top: 16px; }
 table.plat th:first-child, table.plat td:first-child { padding-left: 0; }
 
 .odour { margin: 0 0 12px; font-size: 0.98rem; }
@@ -228,5 +229,6 @@ td:first-child { white-space: nowrap; }
   table.plat { font-size: 0.74rem; }
   table.plat th { font-size: 0.74rem; padding: 4px 3px; }
   table.plat td { padding: 4px 3px; }
+  table.plat td:not(:first-child) { white-space: normal; }
   table.plat th:first-child, table.plat td:first-child { white-space: normal; }
 }

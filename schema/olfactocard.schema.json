@@ -21,7 +21,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.2.0"
+      "const": "0.3.0"
     },
     "id": {
       "type": "string",
@@ -460,7 +460,7 @@
         },
         "by_platform": {
           "type": "array",
-          "description": "One entry per laboratory, platform and neat measurement, kept separate so platforms can be compared.",
+          "description": "One entry per laboratory, platform, reagent ion and neat measurement, kept separate so platforms can be compared. The unit is ng for offline platforms and pptv or ppbv for online platforms.",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -518,6 +518,29 @@
               "definition": {
                 "type": "string",
                 "description": "Version of the LOD and LOQ definition used."
+              },
+              "reagent_ion": {
+                "type": "string",
+                "description": "Reagent ion of the channel, for multi-reagent platforms."
+              },
+              "averaging_time_s": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "low",
+                  "high"
+                ],
+                "properties": {
+                  "low": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "high": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "description": "Shortest and longest averaging time of the points in the fit, seconds."
               }
             }
           }
@@ -539,6 +562,50 @@
                 "type": "string"
               },
               "reason": {
+                "type": "string"
+              },
+              "reagent_ion": {
+                "type": "string",
+                "description": "Reagent ion of the channel, for multi-reagent platforms."
+              }
+            }
+          }
+        },
+        "estimates": {
+          "type": "array",
+          "description": "Estimated LOD and LOQ with no calibration behind them. Never merged with by_platform.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lab",
+              "platform",
+              "lod",
+              "loq",
+              "basis"
+            ],
+            "properties": {
+              "lab": {
+                "type": "string"
+              },
+              "platform": {
+                "type": "string"
+              },
+              "reagent_ion": {
+                "type": "string",
+                "description": "Reagent ion of the channel, for multi-reagent platforms."
+              },
+              "lod": {
+                "$ref": "#/$defs/quantity"
+              },
+              "loq": {
+                "$ref": "#/$defs/quantity"
+              },
+              "averaging_time_s": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "basis": {
                 "type": "string"
               }
             }
@@ -588,6 +655,10 @@
               "n_levels": {
                 "type": "integer",
                 "minimum": 1
+              },
+              "reagent_ion": {
+                "type": "string",
+                "description": "Reagent ion of the channel, for multi-reagent platforms."
               }
             }
           }
